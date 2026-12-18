@@ -1,0 +1,29 @@
+@model List<Reserva>
+<div class="d-flex justify-content-between mb-3">
+    <h3>Reservas</h3>
+    <a class="btn btn-primary" asp-action="Create">Nueva reserva</a>
+</div>
+<table class="table table-striped">
+    <thead><tr><th>Habitación</th><th>Huésped</th><th>Entrada</th><th>Salida</th><th>Total</th><th>Estado</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var r in Model)
+    {
+        <tr>
+            <td>@r.Habitacion.Numero (@r.Habitacion.Tipo)</td>
+            <td>@r.Huesped.Apellido @r.Huesped.Nombre</td>
+            <td>@r.FechaEntrada.ToString("dd/MM/yyyy")</td>
+            <td>@r.FechaSalida.ToString("dd/MM/yyyy")</td>
+            <td>@r.Total.ToString("C")</td>
+            <td>@r.Estado</td>
+            <td>
+                @if (r.Estado == "Activa")
+                {
+                    <form asp-action="Cancelar" asp-route-id="@r.ReservaId" method="post">
+                        <button class="btn btn-sm btn-outline-danger">Cancelar</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
